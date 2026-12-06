@@ -6,7 +6,8 @@
 <title>梧桐河灌区 · 作物种植结构提取模型</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232e9e6b'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3E%E6%A2%A7%3C/text%3E%3C/svg%3E">
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #f5f7f6; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #f5f7f6; }
+  #frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   #boot {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 10px;
@@ -16,23 +17,29 @@
     width: 30px; height: 30px; border: 3px solid #d3e0d8; border-top-color: #2e9e6b;
     border-radius: 50%; animation: spin 0.9s linear infinite;
   }
-  #boot .tip { font-size: 13px; color: #7b8c83; }
-  #boot .tip a { color: #2e9e6b; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  /* 兜底入口：极少数浏览器（Safari/ITP 或关闭第三方 Cookie）内嵌会被拦，点此顶层打开 */
+  #fallback {
+    position: absolute; right: 10px; bottom: 10px; z-index: 9;
+    font: 12px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #5d6f66; background: rgba(255,255,255,.88); border: 1px solid #d3e0d8;
+    border-radius: 999px; padding: 6px 12px; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  #fallback:hover { color: #2e9e6b; border-color: #2e9e6b; }
 </style>
 </head>
 <body>
 <div id="boot">
   <div class="spin"></div>
-  <div>正在打开 作物种植结构提取模型…</div>
-  <div class="tip">若 3 秒内未自动跳转，请 <a id="go" href="#">点击此处</a></div>
+  <div>正在加载 作物种植结构提取模型…</div>
 </div>
-<script>
-  // 主站（WorkBuddy 托管）自 2026-12 起需 sharecode 首次校验并写入会话 Cookie，
-  // 跨站 iframe 会被浏览器第三方 Cookie 策略拦截，故改为顶层跳转。
-  var APP_URL = "https://wutonghe-irrigation-platform.app.workbuddy.host/?sharecode=I5LY4BAJPK";
-  document.getElementById("go").href = APP_URL;
-  setTimeout(function () { location.replace(APP_URL); }, 300);
-</script>
+<!-- 内嵌加载：主站需 sharecode 首次校验，其响应头为 SameSite=None; Secure，允许跨站携带 -->
+<iframe id="frame" src="https://wutonghe-irrigation-platform.app.workbuddy.host/?sharecode=I5LY4BAJPK"
+        loading="eager" referrerpolicy="no-referrer-when-downgrade"
+        allow="clipboard-read; clipboard-write; fullscreen"
+        onload="document.getElementById('boot').style.display='none'"></iframe>
+<a id="fallback" href="https://wutonghe-irrigation-platform.app.workbuddy.host/?sharecode=I5LY4BAJPK"
+   target="_top">加载不出来？点此直接进入</a>
 </body>
 </html>
